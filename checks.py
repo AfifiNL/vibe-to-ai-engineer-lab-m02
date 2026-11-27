@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 
 import assistant
+import model
 import contract
 
 HERE = Path(__file__).parent
@@ -27,10 +28,29 @@ def prompt_tokens(question):
     return estimate_tokens(system + "".join(m["content"] for m in messages))
 
 
+def version_check():
+    """Does prompts/support.md still match its changelog note? (Runs before any model reply is read.)"""
+    import hashlib
+    brief = (HERE / "prompts" / "support.md").read_bytes()
+    fingerprint = hashlib.sha256(brief).hexdigest()[:12]
+    changelog = (HERE / "prompts" / "CHANGELOG.md").read_text() if (HERE / "prompts" / "CHANGELOG.md").exists() else ""
+    entry = next((l for l in changelog.splitlines() if l.startswith(f"## version {assistant.VERSION} ")), "")
+    if not entry:
+        return ("version: brief matches its note", False, f"version {assistant.VERSION} has no entry in prompts/CHANGELOG.md")
+    if f"fingerprint {fingerprint}" not in entry:
+        return ("version: brief matches its note", False, f"the brief changed after its note (fingerprint now {fingerprint}): raise the version and add a note")
+    return ("version: brief matches its note", True, f"version {assistant.VERSION}, fingerprint {fingerprint}")
+
+
 def run():
     """Yield (check, passed, why) for every check."""
+    yield version_check()
     for q in QUESTIONS["questions"]:
-        reply = assistant.answer(q["q"])
+        try:
+            reply = assistant.answer(q["q"])
+        except model.NoRecording:
+            yield (f"format: {q['id']}", False, "no recorded reply for this exact prompt: the prompt changed, record again")
+            continue
         data, problem = contract.read(reply)
         yield (f"format: {q['id']}", data is not None, "a JSON object the helpdesk can read" if data else problem)
         if data and q.get("category"):
