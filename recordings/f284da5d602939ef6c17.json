@@ -1,8 +1,0 @@
-{
- "provider": "claude-cli",
- "model": "claude-haiku-5-5",
- "recorded": "2026-11-27 20:19",
- "seconds": 5.3,
- "question": ", with a USB charging port in the base and with a braided cable. It takes one E27 bulb of up to 40 watts. The cable is 1.8 metres long. Delivered in two boxes; the stand screws into the base. Bright enough for a work desk.\n\n\nCustomer question: How long do I have to return a lamp if I change my mind?",
- "reply": "```json\n{\n  \"answer\": \"Thanks for getting in touch! You can return a ready-made lamp within 30 days of delivery for a refund of the item price. It must be unused and in its original packaging, and you pay the return delivery unless the lamp was faulty or damaged. Custom lampshades can't be returned if you change your mind. To start a return, email support@larkfield-lamps.example with your order number.\",\n  \"category\": \"Returns and refunds\"\n}\n```"
-}

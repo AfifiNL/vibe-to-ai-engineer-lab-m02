@@ -1,8 +1,0 @@
-{
- "provider": "claude-cli",
- "model": "claude-haiku-5-5",
- "recorded": "2026-11-27 20:19",
- "seconds": 4.6,
- "question": "SB charging port in the base and with a braided cable. It takes one E27 bulb of up to 40 watts. The cable is 1.8 metres long. Delivered in two boxes; the stand screws into the base. Bright enough for a work desk.\n\n\nCustomer question: Do you price-match if I find the same lamp cheaper somewhere else?",
- "reply": "```json\n{\n  \"answer\": \"Thank you for asking! I'm sorry, but I don't know whether we offer price matching. Our shop information doesn't cover it. Please email support@larkfield-lamps.example and our team will be happy to help. We're available Monday to Friday, 09:00 to 17:00.\",\n  \"category\": \"pricing\"\n}\n```"
-}

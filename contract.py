@@ -27,3 +27,11 @@ def read(reply):
     if data["category"] not in CATEGORIES:
         return None, f"category {data['category']!r} is not one of {sorted(CATEGORIES)}"
     return data, None
+
+
+if __name__ == "__main__":
+    # Check one saved reply:   python3 contract.py examples/fenced-reply.txt
+    import sys
+    from pathlib import Path
+    data, problem = read(Path(sys.argv[1]).read_text().strip())
+    print("ACCEPTED: the helpdesk can file this answer" if data else f"REJECTED: {problem}")
