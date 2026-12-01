@@ -13,15 +13,15 @@ earlier steps the lab cannot yet tell a changed brief from a missing recording.
 
     Check out the tag done. In prompts/support.md, change the word warm to kind. Then run python3 check.py and show the output exactly as printed.
 
-Guess first which rows will say FAIL. Then read the first row: it says the brief changed after its note. Six more
-rows fail too, with "no recorded reply for this exact prompt": the lab replays answers that were recorded for the
-exact brief, and it has none for yours. The other rows are not printed. Put the brief back:
+Guess first which lines will say FAIL. Then read the first line: it says the brief changed after its note. Six more
+lines fail too, with "no recorded reply for this exact prompt": the lab replays answers that were recorded for the
+exact brief, and it has none for yours. The other lines are not printed. Put the brief back:
 
     Discard the change to prompts/support.md and run python3 check.py again.
 
 **On your own app.** Open your prompt. Mark every line as a rule (a program or a colleague could check it) or a wish
 ("be helpful", "be accurate", "be warm"). Rewrite one wish as a rule. Then write down the exact shape of a good
-answer, in plain words, the way `contract.md` does.
+answer, in plain words, the way `contract.md` does, and check three real answers of your app against it by hand.
 
 ## More, lesson by lesson
 
@@ -37,7 +37,7 @@ answer, in plain words, the way `contract.md` does.
    contract.py examples/my-reply.txt, and then delete the copy." Read the reason the check gives.
 4. *Lesson 4.* Ask: "Show the full diff of assistant.py and prompts/support.md between the tags start-broken and
    spec." Find the one line that asks for plain JSON. Then run the checks at `start-broken`, at `spec` and at `done`,
-   and count the rows that say PASS each time.
+   and count the lines that say PASS each time.
 
 ## The examiner
 
