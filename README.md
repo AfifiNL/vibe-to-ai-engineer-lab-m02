@@ -1,5 +1,10 @@
 # Larkfield support assistant — lab for module 2
 
+> **Get this lab with its saved steps: clone it, do not download a ZIP.** A ZIP has no saved steps, and the lessons
+> use them. `git clone https://github.com/AfifiNL/vibe-to-ai-engineer-lab-m02` (branch `main`), or in the Code tab of the Claude desktop app ask Claude: "Clone
+> https://github.com/AfifiNL/vibe-to-ai-engineer-lab-m02 into my Documents folder, then open it." You need Python 3 and git. All six labs, and where to start:
+> https://github.com/AfifiNL/vibe-to-ai-engineer-labs
+
 An invented online lamp shop, Larkfield Lamps, wants an assistant that answers customer messages. In module 1 the
 assistant learned to say "I don't know" when the shop documents are silent. In this module its answers must also be
 readable by a program: the shop's helpdesk files every answer automatically, and `contract.md` says what it needs.
@@ -21,3 +26,5 @@ The git tags mark the saved steps shown in the course:
 It still sends every shop document with every question (the size line says KNOWN); module 3 works on that.
 
 Tasks for viewers, and a prompt that makes Claude examine you on module 2, are in `YOUR-TURN.md`.
+
+Licence: MIT (`LICENSE`). Larkfield Lamps, its staff, customers and orders are invented.
